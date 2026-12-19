@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Callback</title>
+</head>
+<body style="font-family: sans-serif; max-width: 40rem; margin: 3rem auto;">
+  <h1>Authorization result</h1>
+  <pre id="out">Loading…</pre>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    const lines = [];
+    for (const k of ["code", "state", "error", "error_description"]) {
+      if (p.has(k)) lines.push(k + ": " + p.get(k));
+    }
+    document.getElementById("out").textContent =
+      lines.length ? lines.join("\n") : "No parameters received.";
+  </script>
+</body>
+</html>
